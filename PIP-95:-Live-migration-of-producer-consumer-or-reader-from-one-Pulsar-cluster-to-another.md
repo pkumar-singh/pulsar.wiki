@@ -138,7 +138,6 @@ Additionally Pulsar topic termination feature will be enhanced to do the followi
     - Client library handles the error, connects to green cluster and starts consuming from green cluster
 - Shutdown Blue cluster
     - Keep the blue cluster till data expiration time interval.
-    - Change CNAME entry in the DNS from blue cluster service URI to green cluster URI. This operation most likely has to be performed by PayPal production engineering.
     - Shut down blue cluster deployment.
     
 #### Tools
