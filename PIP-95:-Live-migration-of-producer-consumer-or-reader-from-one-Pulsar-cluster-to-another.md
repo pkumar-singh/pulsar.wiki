@@ -1,4 +1,3 @@
-Welcome to the pulsar wiki!
 * **Status**: Under Discussion
 * **Author**: Prashant Kumar, Surinder Singh
 * **Pull Request**: (Link to the main pull request to resolve this PIP)
