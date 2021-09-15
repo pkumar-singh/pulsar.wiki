@@ -93,16 +93,16 @@ message BaseCommand {
     - New command: ```pulsar-admin topics terminate --undo``` To undo the operation.
 ### Proposed Changes
 
-####Terminology
+#### Terminology
 - Blue Cluster = Old Cluster
 - Green Cluster = New Cluster
 - Cutover = Cutting over traffic from Blue to Green
 - Actor = Any tool, an automatic job, a live operator who triggers cutover.
 
-####End State 
+#### End State 
 Migration from Blue to Green will be deemed successful If Ingest traffic at Blue cluster falls to zero.
 
-####Requirements
+#### Requirements
 - Live migration: There must be no planned disruption of service.
 - No data loss:  There must be no data loss in the context of cutover.
 - No operational impact: Cutover must be transparent to the client Application. Clients must not have to change code or configuration for each instance of cutover.
@@ -110,7 +110,7 @@ Migration from Blue to Green will be deemed successful If Ingest traffic at Blue
 - Durability: Client must be able to go back and read any message within the expiry window
 - Go back: There has to be a way to go back to the blue cluster from the green cluster in case of any catastrophic failures at the green cluster.
 
-####High Level Strategy
+#### High Level Strategy
 Blue to Green cutover heavily relies on a Pulsar feature called Topic Termination. 
 Unfortunately this is not a very well documented Pulsar feature.
 But essentially Pulsar topic termination works as follows.
@@ -123,7 +123,7 @@ Additionally Pulsar topic termination feature will be enhanced to do the followi
 - Accept Green cluster Service URL when topic termination is triggered.
 - The Broker should return Green cluster Service URL while kicking out producers and consumers.
 
-####Overall flow.
+#### Overall flow.
 - Actor starts cutover operation on a partition using cutover tool
     - Tool makes a rest call to the broker service URL to terminate a partition.
 - Broker receives a HTTP call to terminate the partition.
@@ -142,14 +142,14 @@ Additionally Pulsar topic termination feature will be enhanced to do the followi
     - Change CNAME entry in the DNS from blue cluster service URI to green cluster URI. This operation most likely has to be performed by PayPal production engineering.
     - Shut down blue cluster deployment.
     
-####Tools
+#### Tools
 - A command line admin tool which performs following operations.
 - Starts cutover per partition.
 - Starts cutover for all partitions in a topic.
 - Stops the cutover in the middle and returns to the previous state per partition.
     - By un-ternianting the partition on the blue cluster
     
-####Client library support
+#### Client library support
 - C++
 - Java
     
