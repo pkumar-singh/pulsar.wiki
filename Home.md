@@ -16,8 +16,6 @@ new cluster is brought up with the same configuration as Blue cluster, called Gr
 
 ### Public Interfaces
 
-_Briefly list any new interfaces that will be introduced as part of this proposal or any existing interfaces that will be removed or changed. The purpose of this section is to concisely call out the public contract that will come along with this feature._
-
 - API and wire format change
 ```
 managed-ledger/src/main/proto/MLDataFormats.proto
